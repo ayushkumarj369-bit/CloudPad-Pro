@@ -1,4 +1,0 @@
-<resources>
-    <string name="app_name">CloudPad Pro</string>
-    <string name="accessibility_desc">CloudPad Pro uses this service to send tap and joystick swipe gestures when you press virtual gamepad buttons.</string>
-</resources>
