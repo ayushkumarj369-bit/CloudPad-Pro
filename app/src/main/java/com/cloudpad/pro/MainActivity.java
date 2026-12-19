@@ -17,6 +17,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView txtStatus;
     private SeekBar seekOpacity;
     private RadioButton rbCricket;
+    private RadioButton rbXbox;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
         txtStatus = findViewById(R.id.txtStatus);
         seekOpacity = findViewById(R.id.seekOpacity);
         rbCricket = findViewById(R.id.rbCricket);
+        rbXbox = findViewById(R.id.rbXbox);
 
         Button btnOverlay = findViewById(R.id.btnOverlayPerm);
         Button btnAccess = findViewById(R.id.btnAccessPerm);
@@ -59,17 +61,20 @@ public class MainActivity extends AppCompatActivity {
             }
 
             float opacity = Math.max(0.25f, seekOpacity.getProgress() / 100f);
-            String preset = rbCricket.isChecked() ? "CRICKET" : "DEFAULT";
+            String preset = (rbXbox != null && rbXbox.isChecked())
+                    ? "XBOX"
+                    : ((rbCricket != null && rbCricket.isChecked()) ? "CRICKET" : "DEFAULT");
 
             Intent intent = new Intent(this, OverlayService.class);
             intent.putExtra("opacity", opacity);
             intent.putExtra("preset", preset);
+            intent.putExtra("version", "v5");
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 startForegroundService(intent);
             } else {
                 startService(intent);
             }
-            Toast.makeText(this, "CloudPad Pro Started! Game open karein.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "CloudPad Pro v5 (" + preset + ") Started!", Toast.LENGTH_SHORT).show();
         });
 
         btnStop.setOnClickListener(v -> {
@@ -87,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
     private void updateStatus() {
         boolean overlay = Settings.canDrawOverlays(this);
         boolean access = PadAccessibilityService.isRunning();
-        txtStatus.setText("Overlay: " + (overlay ? "OK" : "MISSING")
+        txtStatus.setText("v5 | Overlay: " + (overlay ? "OK" : "MISSING")
                 + "   |   Accessibility: " + (access ? "ACTIVE" : "OFF"));
     }
 }
