@@ -77,23 +77,49 @@ public class OverlayService extends Service {
 
         addToggleEditButton(w / 2 - 120, 20);
 
-        if ("CRICKET".equals(preset)) {
-            addButton("SHOT", (int) (w * 0.78), (int) (h * 0.65), 160, Color.parseColor("#0EA5E9"), w * 0.78f, h * 0.65f);
-            addButton("LOFT", (int) (w * 0.86), (int) (h * 0.45), 140, Color.parseColor("#F59E0B"), w * 0.86f, h * 0.45f);
-            addButton("RUN", (int) (w * 0.68), (int) (h * 0.76), 130, Color.parseColor("#10B981"), w * 0.68f, h * 0.76f);
-            addButton("DEF", (int) (w * 0.68), (int) (h * 0.50), 130, Color.parseColor("#6366F1"), w * 0.68f, h * 0.50f);
-            addButton("L", (int) (w * 0.08), (int) (h * 0.62), 130, Color.parseColor("#334155"), w * 0.08f, h * 0.62f);
-            addButton("R", (int) (w * 0.20), (int) (h * 0.62), 130, Color.parseColor("#334155"), w * 0.20f, h * 0.62f);
-        } else {
-            addButton("U", (int) (w * 0.14), (int) (h * 0.46), 120, Color.parseColor("#334155"), w * 0.14f, h * 0.46f);
-            addButton("D", (int) (w * 0.14), (int) (h * 0.72), 120, Color.parseColor("#334155"), w * 0.14f, h * 0.72f);
-            addButton("L", (int) (w * 0.06), (int) (h * 0.59), 120, Color.parseColor("#334155"), w * 0.06f, h * 0.59f);
-            addButton("R", (int) (w * 0.22), (int) (h * 0.59), 120, Color.parseColor("#334155"), w * 0.22f, h * 0.59f);
+        if ("XBOX".equals(preset)) {
+            // Left Shoulder & Trigger
+            addButton("LB", (int) (w * 0.14), (int) (h * 0.12), 105, Color.parseColor("#334155"));
+            addButton("LT", (int) (w * 0.05), (int) (h * 0.24), 115, Color.parseColor("#475569"));
 
-            addButton("A", (int) (w * 0.80), (int) (h * 0.72), 135, Color.parseColor("#10B981"), w * 0.80f, h * 0.72f);
-            addButton("B", (int) (w * 0.88), (int) (h * 0.58), 135, Color.parseColor("#EF4444"), w * 0.88f, h * 0.58f);
-            addButton("X", (int) (w * 0.72), (int) (h * 0.58), 135, Color.parseColor("#3B82F6"), w * 0.72f, h * 0.58f);
-            addButton("Y", (int) (w * 0.80), (int) (h * 0.44), 135, Color.parseColor("#F59E0B"), w * 0.80f, h * 0.44f);
+            // Right Shoulder & Trigger
+            addButton("RB", (int) (w * 0.82), (int) (h * 0.12), 105, Color.parseColor("#334155"));
+            addButton("RT", (int) (w * 0.91), (int) (h * 0.24), 115, Color.parseColor("#475569"));
+
+            // Left Stick & D-Pad
+            addButton("L", (int) (w * 0.14), (int) (h * 0.45), 145, Color.parseColor("#1E293B"));
+            addButton("UP", (int) (w * 0.27), (int) (h * 0.64), 95, Color.parseColor("#334155"));
+            addButton("DN", (int) (w * 0.27), (int) (h * 0.82), 95, Color.parseColor("#334155"));
+            addButton("LF", (int) (w * 0.20), (int) (h * 0.73), 95, Color.parseColor("#334155"));
+            addButton("RT_D", (int) (w * 0.34), (int) (h * 0.73), 95, Color.parseColor("#334155"));
+
+            // Right Stick & ABXY
+            addButton("R", (int) (w * 0.70), (int) (h * 0.72), 145, Color.parseColor("#1E293B"));
+            addButton("Y", (int) (w * 0.83), (int) (h * 0.38), 115, Color.parseColor("#F59E0B"));
+            addButton("X", (int) (w * 0.76), (int) (h * 0.50), 115, Color.parseColor("#3B82F6"));
+            addButton("B", (int) (w * 0.90), (int) (h * 0.50), 115, Color.parseColor("#EF4444"));
+            addButton("A", (int) (w * 0.83), (int) (h * 0.62), 115, Color.parseColor("#10B981"));
+
+            // View & Menu
+            addButton("VIEW", (int) (w * 0.43), (int) (h * 0.10), 90, Color.parseColor("#64748B"));
+            addButton("MENU", (int) (w * 0.55), (int) (h * 0.10), 90, Color.parseColor("#64748B"));
+        } else if ("CRICKET".equals(preset)) {
+            addButton("SHOT", (int) (w * 0.78), (int) (h * 0.65), 160, Color.parseColor("#0EA5E9"));
+            addButton("LOFT", (int) (w * 0.86), (int) (h * 0.45), 140, Color.parseColor("#F59E0B"));
+            addButton("RUN", (int) (w * 0.68), (int) (h * 0.76), 130, Color.parseColor("#10B981"));
+            addButton("DEF", (int) (w * 0.68), (int) (h * 0.50), 130, Color.parseColor("#6366F1"));
+            addButton("L", (int) (w * 0.08), (int) (h * 0.62), 130, Color.parseColor("#334155"));
+            addButton("R", (int) (w * 0.20), (int) (h * 0.62), 130, Color.parseColor("#334155"));
+        } else {
+            addButton("U", (int) (w * 0.14), (int) (h * 0.46), 120, Color.parseColor("#334155"));
+            addButton("D", (int) (w * 0.14), (int) (h * 0.72), 120, Color.parseColor("#334155"));
+            addButton("L", (int) (w * 0.06), (int) (h * 0.59), 120, Color.parseColor("#334155"));
+            addButton("R", (int) (w * 0.22), (int) (h * 0.59), 120, Color.parseColor("#334155"));
+
+            addButton("A", (int) (w * 0.80), (int) (h * 0.72), 135, Color.parseColor("#10B981"));
+            addButton("B", (int) (w * 0.88), (int) (h * 0.58), 135, Color.parseColor("#EF4444"));
+            addButton("X", (int) (w * 0.72), (int) (h * 0.58), 135, Color.parseColor("#3B82F6"));
+            addButton("Y", (int) (w * 0.80), (int) (h * 0.44), 135, Color.parseColor("#F59E0B"));
         }
     }
 
@@ -125,11 +151,11 @@ public class OverlayService extends Service {
         overlayViews.add(btn);
     }
 
-    private void addButton(String label, int x, int y, int size, int colorHex, float targetX, float targetY) {
+    private void addButton(String label, int x, int y, int size, int colorHex) {
         TextView btn = new TextView(this);
         btn.setText(label);
         btn.setTextColor(Color.WHITE);
-        btn.setTextSize(14);
+        btn.setTextSize(13);
         btn.setGravity(Gravity.CENTER);
         btn.setAlpha(globalOpacity);
 
