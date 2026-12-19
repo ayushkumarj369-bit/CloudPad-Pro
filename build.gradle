@@ -29,6 +29,3 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.11.0'
 }
-plugins {
-    id 'com.android.application' version '8.2.2' apply false
-}
